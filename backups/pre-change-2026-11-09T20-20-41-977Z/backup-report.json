@@ -1,0 +1,87 @@
+{
+  "createdAt": "2026-11-09T20:20:42.000Z",
+  "source": "E:\\proj\\mix point\\data\\mixpoint.db",
+  "dest": "E:\\proj\\mix point\\backups\\pre-change-2026-11-09T20-20-41-977Z\\mixpoint.db",
+  "integrity": "ok",
+  "tables": {
+    "customers": {
+      "source": 117,
+      "backup": 117
+    },
+    "sessions": {
+      "source": 182,
+      "backup": 182
+    },
+    "invoices": {
+      "source": 181,
+      "backup": 181
+    },
+    "financial_ledger": {
+      "source": 307,
+      "backup": 307
+    },
+    "wifi_vouchers": {
+      "source": 210,
+      "backup": 210
+    },
+    "audit_logs": {
+      "source": 1120,
+      "backup": 1120
+    },
+    "system_errors": {
+      "source": 148,
+      "backup": 148
+    },
+    "pricing_schedules": {
+      "source": 2,
+      "backup": 2
+    },
+    "pricing_versions": {
+      "source": 11,
+      "backup": 11
+    },
+    "pricing_tiers": {
+      "source": 99,
+      "backup": 99
+    },
+    "pricing_activations": {
+      "source": 141,
+      "backup": 141
+    },
+    "app_settings": {
+      "source": 1,
+      "backup": 1
+    },
+    "invoice_payments": {
+      "source": 89,
+      "backup": 89
+    },
+    "expenses": {
+      "source": 1,
+      "backup": 1
+    },
+    "cash_drawer_ops": {
+      "source": 7,
+      "backup": 7
+    },
+    "daily_closings": {
+      "source": 0,
+      "backup": 0
+    }
+  },
+  "checksums": {
+    "source": {
+      "ledger": 33626.6,
+      "payments": 10445.1,
+      "billed": 18969.8,
+      "balances": 260
+    },
+    "backup": {
+      "ledger": 33626.6,
+      "payments": 10445.1,
+      "billed": 18969.8,
+      "balances": 260
+    }
+  },
+  "verified": true
+}

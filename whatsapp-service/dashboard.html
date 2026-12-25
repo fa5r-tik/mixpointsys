@@ -1,0 +1,2224 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MIX POINT - لوحة تحكم واتساب</title>
+  <meta name="description" content="لوحة تحكم رسائل واتساب - MIX POINT">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #090d16;
+      --bg-surface: rgba(17, 24, 39, 0.75);
+      --bg-surface-elevated: #1f2937;
+      --bg-card-border: rgba(255, 255, 255, 0.08);
+      --accent-emerald: #10b981;
+      --accent-emerald-glow: rgba(16, 185, 129, 0.25);
+      --accent-cyan: #06b6d4;
+      --accent-cyan-glow: rgba(6, 182, 212, 0.2);
+      --accent-red: #ef4444;
+      --accent-red-glow: rgba(239, 68, 68, 0.25);
+      --accent-amber: #f59e0b;
+      --accent-amber-glow: rgba(245, 158, 11, 0.2);
+      --accent-purple: #8b5cf6;
+      --accent-purple-glow: rgba(139, 92, 246, 0.2);
+      --accent-whatsapp: #25D366;
+      --accent-whatsapp-glow: rgba(37, 211, 102, 0.25);
+      --text-primary: #f9fafb;
+      --text-secondary: #9ca3af;
+      --text-muted: #6b7280;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --font-family: 'Tajawal', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-smooth: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { width: 100%; height: 100%; }
+
+    body {
+      background-color: var(--bg-primary);
+      background-image:
+        radial-gradient(at 0% 0%, rgba(37, 211, 102, 0.06) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(6, 182, 212, 0.06) 0px, transparent 50%),
+        radial-gradient(at 50% 100%, rgba(15, 23, 42, 0.9) 0px, transparent 80%);
+      color: var(--text-primary);
+      font-family: var(--font-family);
+      min-height: 100vh;
+      width: 100%;
+      overflow-x: hidden;
+      padding: 24px 16px;
+    }
+
+    .dashboard-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    /* ===== Header ===== */
+    .dash-header {
+      background: var(--bg-surface);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--bg-card-border);
+      border-radius: var(--radius-lg);
+      padding: 1.2rem 1.6rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .dash-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .dash-brand-icon {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, var(--accent-whatsapp), #128C7E);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      box-shadow: 0 4px 20px var(--accent-whatsapp-glow);
+    }
+
+    .dash-brand h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent-whatsapp), var(--accent-cyan));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .dash-brand-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .back-link {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.85rem;
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--bg-card-border);
+      transition: var(--transition-fast);
+    }
+    .back-link:hover {
+      color: var(--text-primary);
+      border-color: var(--accent-cyan);
+      background: rgba(6, 182, 212, 0.08);
+    }
+
+    /* ===== Status Bar ===== */
+    .status-bar {
+      background: var(--bg-surface);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--bg-card-border);
+      border-radius: var(--radius-lg);
+      padding: 1.2rem 1.6rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    .status-info {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .status-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      position: relative;
+    }
+    .status-dot.connected {
+      background: var(--accent-emerald);
+      box-shadow: 0 0 12px var(--accent-emerald-glow);
+    }
+    .status-dot.connected::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 2px solid var(--accent-emerald);
+      opacity: 0.4;
+      animation: pulse-ring 2s infinite;
+    }
+    .status-dot.disconnected {
+      background: var(--accent-red);
+      box-shadow: 0 0 12px var(--accent-red-glow);
+    }
+    .status-dot.waiting {
+      background: var(--accent-amber);
+      box-shadow: 0 0 12px var(--accent-amber-glow);
+      animation: blink 1s infinite;
+    }
+    .status-dot.starting {
+      background: var(--accent-cyan);
+      box-shadow: 0 0 12px var(--accent-cyan-glow);
+      animation: blink 0.8s infinite;
+    }
+
+    @keyframes pulse-ring {
+      0% { transform: scale(1); opacity: 0.4; }
+      70% { transform: scale(1.5); opacity: 0; }
+      100% { transform: scale(1); opacity: 0; }
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    .status-text {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .status-sub {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    .status-actions {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    /* ===== Cards ===== */
+    .card {
+      background: var(--bg-surface);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--bg-card-border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.2rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid var(--bg-card-border);
+    }
+
+    .card-title {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .card-title-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+    .card-title-icon.green { background: rgba(16, 185, 129, 0.15); }
+    .card-title-icon.cyan { background: rgba(6, 182, 212, 0.15); }
+    .card-title-icon.purple { background: rgba(139, 92, 246, 0.15); }
+    .card-title-icon.amber { background: rgba(245, 158, 11, 0.15); }
+
+    .card-badge {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.25rem 0.6rem;
+      border-radius: 20px;
+      background: rgba(16, 185, 129, 0.12);
+      color: var(--accent-emerald);
+      border: 1px solid rgba(16, 185, 129, 0.2);
+    }
+
+    /* ===== Grid ===== */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    @media (max-width: 768px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    /* ===== QR Section ===== */
+    .qr-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.2rem;
+      padding: 2rem 1rem;
+    }
+
+    .qr-box {
+      background: #fff;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      box-shadow: 0 8px 30px rgba(37, 211, 102, 0.2);
+    }
+
+    .qr-box img {
+      width: 240px;
+      height: 240px;
+      display: block;
+    }
+
+    .qr-instructions {
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      line-height: 1.8;
+    }
+
+    .qr-instructions strong {
+      color: var(--accent-whatsapp);
+    }
+
+    .connected-badge {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      padding: 2rem;
+    }
+
+    .connected-icon {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-whatsapp), #128C7E);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      box-shadow: 0 8px 40px var(--accent-whatsapp-glow);
+      animation: successPulse 2s infinite;
+    }
+
+    @keyframes successPulse {
+      0%, 100% { box-shadow: 0 8px 40px var(--accent-whatsapp-glow); }
+      50% { box-shadow: 0 8px 60px rgba(37, 211, 102, 0.4); }
+    }
+
+    .connected-text {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--accent-whatsapp);
+    }
+
+    .connected-sub {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    /* ===== Buttons ===== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.55rem 1.1rem;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-family);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition-fast);
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-whatsapp), #128C7E);
+      color: #fff;
+      box-shadow: 0 4px 15px var(--accent-whatsapp-glow);
+    }
+    .btn-primary:hover:not(:disabled) {
+      box-shadow: 0 6px 25px rgba(37, 211, 102, 0.4);
+      transform: translateY(-1px);
+    }
+
+    .btn-danger {
+      background: linear-gradient(135deg, var(--accent-red), #dc2626);
+      color: #fff;
+      box-shadow: 0 4px 15px var(--accent-red-glow);
+    }
+    .btn-danger:hover:not(:disabled) {
+      box-shadow: 0 6px 25px rgba(239, 68, 68, 0.4);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-secondary);
+      border: 1px solid var(--bg-card-border);
+    }
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-primary);
+      border-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .btn-outline-cyan {
+      background: transparent;
+      color: var(--accent-cyan);
+      border: 1px solid rgba(6, 182, 212, 0.3);
+    }
+    .btn-outline-cyan:hover {
+      background: rgba(6, 182, 212, 0.1);
+      border-color: var(--accent-cyan);
+    }
+
+    .btn-sm {
+      padding: 0.4rem 0.8rem;
+      font-size: 0.78rem;
+    }
+
+    .btn-icon {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-sm);
+    }
+
+    /* ===== Forms ===== */
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 0.4rem;
+    }
+
+    .form-input, .form-textarea, .form-select {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--bg-card-border);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      font-family: var(--font-family);
+      font-size: 0.88rem;
+      transition: var(--transition-fast);
+      direction: rtl;
+    }
+
+    .form-input:focus, .form-textarea:focus, .form-select:focus {
+      outline: none;
+      border-color: var(--accent-whatsapp);
+      box-shadow: 0 0 0 3px var(--accent-whatsapp-glow);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .form-textarea {
+      min-height: 100px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    .form-select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: left 12px center;
+      padding-left: 32px;
+    }
+
+    .form-hint {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 0.3rem;
+    }
+
+    .variables-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+    }
+
+    .var-tag {
+      font-size: 0.72rem;
+      padding: 0.2rem 0.55rem;
+      background: rgba(139, 92, 246, 0.12);
+      color: var(--accent-purple);
+      border: 1px solid rgba(139, 92, 246, 0.2);
+      border-radius: 20px;
+      cursor: pointer;
+      transition: var(--transition-fast);
+      font-weight: 600;
+    }
+    .var-tag:hover {
+      background: rgba(139, 92, 246, 0.25);
+      transform: scale(1.05);
+    }
+
+    /* ===== Templates List ===== */
+    .templates-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .template-item {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--bg-card-border);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.2rem;
+      transition: var(--transition-fast);
+      position: relative;
+    }
+    .template-item:hover {
+      border-color: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .template-item-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.6rem;
+    }
+
+    .template-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .template-toggle {
+      position: relative;
+      width: 42px;
+      height: 22px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      cursor: pointer;
+      transition: var(--transition-fast);
+      border: none;
+      padding: 0;
+    }
+    .template-toggle.active {
+      background: var(--accent-whatsapp);
+    }
+    .template-toggle::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 16px;
+      height: 16px;
+      background: #fff;
+      border-radius: 50%;
+      transition: var(--transition-fast);
+    }
+    .template-toggle.active::after {
+      right: auto;
+      left: 3px;
+    }
+
+    .template-preview {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      white-space: pre-wrap;
+      max-height: 80px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .template-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-top: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .template-meta-tag {
+      font-size: 0.7rem;
+      padding: 0.18rem 0.5rem;
+      border-radius: 12px;
+      font-weight: 600;
+    }
+    .meta-tag-type {
+      background: rgba(6, 182, 212, 0.12);
+      color: var(--accent-cyan);
+      border: 1px solid rgba(6, 182, 212, 0.2);
+    }
+    .meta-tag-media {
+      background: rgba(245, 158, 11, 0.12);
+      color: var(--accent-amber);
+      border: 1px solid rgba(245, 158, 11, 0.2);
+    }
+    .meta-tag-order {
+      background: rgba(139, 92, 246, 0.12);
+      color: var(--accent-purple);
+      border: 1px solid rgba(139, 92, 246, 0.2);
+    }
+
+    .template-actions {
+      display: flex;
+      gap: 0.4rem;
+    }
+
+    /* ===== Media Upload ===== */
+    .media-upload-zone {
+      border: 2px dashed rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transition-fast);
+      position: relative;
+    }
+    .media-upload-zone:hover {
+      border-color: var(--accent-whatsapp);
+      background: rgba(37, 211, 102, 0.04);
+    }
+    .media-upload-zone.dragover {
+      border-color: var(--accent-whatsapp);
+      background: rgba(37, 211, 102, 0.08);
+    }
+
+    .upload-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+    .upload-text { color: var(--text-secondary); font-size: 0.85rem; }
+    .upload-hint { color: var(--text-muted); font-size: 0.72rem; margin-top: 0.3rem; }
+
+    .media-preview {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 0.8rem;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--bg-card-border);
+      border-radius: var(--radius-sm);
+      margin-top: 0.8rem;
+    }
+    .media-preview-img {
+      width: 48px;
+      height: 48px;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+    }
+    .media-preview-icon {
+      width: 48px;
+      height: 48px;
+      background: rgba(239, 68, 68, 0.12);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+    .media-preview-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .media-preview-name {
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .media-preview-size {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    /* ===== Send Mode ===== */
+    .send-mode-options {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .send-mode-option {
+      flex: 1;
+      min-width: 120px;
+      padding: 0.7rem 0.8rem;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--bg-card-border);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: var(--transition-fast);
+      text-align: center;
+    }
+    .send-mode-option:hover {
+      border-color: rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .send-mode-option.active {
+      border-color: var(--accent-whatsapp);
+      background: rgba(37, 211, 102, 0.08);
+    }
+    .send-mode-option input { display: none; }
+    .send-mode-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      display: block;
+    }
+    .send-mode-desc {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    /* ===== Toast ===== */
+    .toast-container {
+      position: fixed;
+      top: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10000;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .toast {
+      padding: 0.8rem 1.4rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 600;
+      font-family: var(--font-family);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      animation: slideDown 0.3s ease-out, fadeOut 0.3s 3s forwards;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(12px);
+    }
+    .toast.success {
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: var(--accent-emerald);
+    }
+    .toast.error {
+      background: rgba(239, 68, 68, 0.2);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      color: var(--accent-red);
+    }
+    .toast.info {
+      background: rgba(6, 182, 212, 0.2);
+      border: 1px solid rgba(6, 182, 212, 0.3);
+      color: var(--accent-cyan);
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    @keyframes fadeOut {
+      to { opacity: 0; transform: translateY(-10px); }
+    }
+
+    /* ===== Failed Messages Section ===== */
+    .failed-alert-banner {
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.15), rgba(245, 158, 11, 0.1));
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-radius: var(--radius-lg);
+      padding: 1.1rem 1.4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      box-shadow: 0 8px 30px rgba(239, 68, 68, 0.15);
+      animation: slideDown 0.3s ease-out;
+      flex-wrap: wrap;
+    }
+    .failed-item {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--bg-card-border);
+      border-radius: var(--radius-md);
+      padding: 1.1rem 1.25rem;
+      transition: var(--transition-fast);
+      position: relative;
+    }
+    .failed-item.pending {
+      border-right: 4px solid var(--accent-amber);
+    }
+    .failed-item.retry_failed {
+      border-right: 4px solid var(--accent-red);
+    }
+    .failed-item.resolved {
+      border-right: 4px solid var(--accent-emerald);
+      opacity: 0.85;
+    }
+    .failed-item:hover {
+      border-color: rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .failed-error-box {
+      background: rgba(239, 68, 68, 0.07);
+      border: 1px solid rgba(239, 68, 68, 0.2);
+      border-radius: var(--radius-sm);
+      padding: 0.5rem 0.8rem;
+      font-size: 0.74rem;
+      color: #fca5a5;
+      margin-top: 0.6rem;
+      direction: ltr;
+      text-align: left;
+      font-family: 'Consolas', 'Courier New', monospace;
+      white-space: pre-wrap;
+      word-break: break-all;
+      max-height: 75px;
+      overflow-y: auto;
+    }
+    .status-badge-pending {
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--accent-amber);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+    .status-badge-resolved {
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--accent-emerald);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+    .status-badge-failed {
+      background: rgba(239, 68, 68, 0.15);
+      color: var(--accent-red);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+    .filter-btn.active {
+      background: rgba(255, 255, 255, 0.12) !important;
+      color: var(--text-primary) !important;
+      border-color: var(--accent-cyan) !important;
+    }
+
+    /* ===== Modal ===== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 9000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      animation: fadeIn 0.2s ease-out;
+    }
+    .modal-overlay.active { display: flex; }
+
+    .modal {
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--bg-card-border);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 580px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 1.5rem;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+      animation: scaleIn 0.25s ease-out;
+    }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes scaleIn { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.2rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid var(--bg-card-border);
+    }
+
+    .modal-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.3rem;
+      cursor: pointer;
+      padding: 0.3rem;
+      transition: var(--transition-fast);
+    }
+    .modal-close:hover { color: var(--text-primary); }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-start;
+      gap: 0.6rem;
+      margin-top: 1.2rem;
+      padding-top: 0.8rem;
+      border-top: 1px solid var(--bg-card-border);
+    }
+
+    /* ===== Empty State ===== */
+    .empty-state {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      color: var(--text-muted);
+    }
+    .empty-state-icon { font-size: 2.5rem; margin-bottom: 0.6rem; }
+    .empty-state-text { font-size: 0.9rem; font-weight: 600; }
+    .empty-state-sub { font-size: 0.78rem; margin-top: 0.3rem; }
+
+    /* ===== Spinner ===== */
+    .spinner {
+      width: 20px;
+      height: 20px;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      border-top-color: var(--accent-whatsapp);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: inline-block;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ===== Disconnect Confirm ===== */
+    .confirm-text {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      line-height: 1.7;
+      margin-bottom: 0.5rem;
+    }
+
+    /* ===== Scrollbar ===== */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.2); }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 600px) {
+      .dash-header { padding: 1rem; }
+      .card { padding: 1rem; }
+      .send-mode-options { flex-direction: column; }
+      .qr-box img { width: 200px; height: 200px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="dashboard-container">
+  <!-- Header -->
+  <header class="dash-header">
+    <div class="dash-brand">
+      <div class="dash-brand-icon">💬</div>
+      <div>
+        <h1>لوحة تحكم واتساب</h1>
+        <div class="dash-brand-sub">MIX POINT WhatsApp Manager</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <a href="/" class="back-link">← العودة للنظام</a>
+    </div>
+  </header>
+
+  <!-- Connection Status Bar -->
+  <div class="status-bar" id="statusBar">
+    <div class="status-info">
+      <div class="status-dot starting" id="statusDot"></div>
+      <div>
+        <div class="status-text" id="statusText">جاري الاتصال...</div>
+        <div class="status-sub" id="statusSub">يتم تحميل حالة الاتصال</div>
+      </div>
+    </div>
+    <div class="status-actions">
+      <button class="btn btn-ghost btn-sm" onclick="refreshStatus()" id="btnRefresh">
+        🔄 تحديث
+      </button>
+      <button class="btn btn-danger btn-sm" onclick="showDisconnectConfirm()" id="btnDisconnect" style="display:none;">
+        🔌 قطع الاتصال
+      </button>
+      <button class="btn btn-primary btn-sm" onclick="reconnectClient()" id="btnReconnect" style="display:none;">
+        🔄 إعادة الاتصال
+      </button>
+    </div>
+  </div>
+
+  <!-- Failed Messages Alert Banner (shown only when pending failures exist) -->
+  <div class="failed-alert-banner" id="failedAlertBanner" style="display:none;">
+    <div style="display:flex;align-items:center;gap:0.85rem;">
+      <span style="font-size:1.8rem;">⚠️</span>
+      <div>
+        <div style="font-weight:700;font-size:1rem;color:#fca5a5;" id="failedAlertTitle">يوجد رسائل لم تصل للعملاء بسبب خطأ في الإرسال!</div>
+        <div style="font-size:0.82rem;color:var(--text-secondary);" id="failedAlertSub">يمكنك إعادة إرسالها الآن دفعة واحدة بضغطة زر دون الحاجة لإعادة كتابتها.</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:0.6rem;align-items:center;flex-wrap:wrap;">
+      <button class="btn btn-primary btn-sm" onclick="retryAllFailedMessages()" id="btnRetryAllBanner">
+        🚀 إعادة إرسال الكل الآن
+      </button>
+      <button class="btn btn-ghost btn-sm" onclick="scrollToFailedSection()">
+        🔍 عرض الرسائل المتعثرة
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Grid -->
+  <div class="grid-2">
+    <!-- QR / Connection Card -->
+    <div class="card" id="qrCard">
+      <div class="card-header">
+        <div class="card-title">
+          <div class="card-title-icon green">📱</div>
+          حالة الاتصال
+        </div>
+        <span class="card-badge" id="connectionBadge">جاري التحميل</span>
+      </div>
+      <div id="qrContent">
+        <div class="empty-state">
+          <div class="empty-state-icon"><div class="spinner" style="width:40px;height:40px;border-width:3px;"></div></div>
+          <div class="empty-state-text">جاري التحقق من حالة الاتصال...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Stats Card -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">
+          <div class="card-title-icon cyan">📊</div>
+          إحصائيات سريعة
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:0.8rem;">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:0.7rem;background:rgba(255,255,255,0.03);border-radius:var(--radius-sm);border:1px solid var(--bg-card-border);">
+          <span style="color:var(--text-secondary);font-size:0.85rem;">قوالب الرسائل</span>
+          <span style="font-weight:700;font-size:1.1rem;" id="statTemplates">0</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:0.7rem;background:rgba(255,255,255,0.03);border-radius:var(--radius-sm);border:1px solid var(--bg-card-border);">
+          <span style="color:var(--text-secondary);font-size:0.85rem;">قوالب مفعّلة</span>
+          <span style="font-weight:700;font-size:1.1rem;color:var(--accent-emerald);" id="statActive">0</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:0.7rem;background:rgba(255,255,255,0.03);border-radius:var(--radius-sm);border:1px solid var(--bg-card-border);">
+          <span style="color:var(--text-secondary);font-size:0.85rem;">الملفات المرفقة</span>
+          <span style="font-weight:700;font-size:1.1rem;color:var(--accent-amber);" id="statMedia">0</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:0.7rem;background:rgba(255,255,255,0.03);border-radius:var(--radius-sm);border:1px solid var(--bg-card-border);" id="statFailedRow">
+          <span style="color:var(--text-secondary);font-size:0.85rem;">رسائل متعثرة / معلقة</span>
+          <span style="font-weight:700;font-size:1.1rem;color:var(--accent-emerald);" id="statFailed">0</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:0.7rem;background:rgba(255,255,255,0.03);border-radius:var(--radius-sm);border:1px solid var(--bg-card-border);">
+          <span style="color:var(--text-secondary);font-size:0.85rem;">وقت التشغيل</span>
+          <span style="font-weight:700;font-size:1.1rem;color:var(--accent-cyan);" id="statUptime">-</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Message Templates Card -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">
+        <div class="card-title-icon purple">✉️</div>
+        قوالب الرسائل
+      </div>
+      <button class="btn btn-primary btn-sm" onclick="openTemplateModal()">
+        ➕ قالب جديد
+      </button>
+    </div>
+    <div class="templates-list" id="templatesList">
+      <div class="empty-state">
+        <div class="empty-state-icon">📭</div>
+        <div class="empty-state-text">لا توجد قوالب رسائل بعد</div>
+        <div class="empty-state-sub">أضف قالب رسالة لإرساله تلقائياً عند تسجيل عميل جديد</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Failed Messages Queue Card -->
+  <div class="card" id="failedMessagesCard">
+    <div class="card-header">
+      <div class="card-title">
+        <div class="card-title-icon" style="background:rgba(239,68,68,0.15);color:var(--accent-red);">🚨</div>
+        <span>سجل الرسائل المتعثرة وإعادة الإرسال</span>
+        <span class="card-badge" id="failedQueueBadge" style="background:rgba(239,68,68,0.12);color:var(--accent-red);border-color:rgba(239,68,68,0.25);">0 معلقة</span>
+      </div>
+      <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;">
+        <button class="btn btn-primary btn-sm" onclick="retryAllFailedMessages()" id="btnRetryAll" title="إعادة محاولة إرسال كل الرسائل المعلقة">
+          🚀 إعادة إرسال الكل (<span id="retryAllCount">0</span>)
+        </button>
+        <button class="btn btn-ghost btn-sm" onclick="clearResolvedFailedMessages()" title="حذف السجلات المعالجة التي تم تسليمها لتنظيف القائمة">
+          🧹 تنظيف المكتملة
+        </button>
+        <button class="btn btn-ghost btn-icon btn-sm" onclick="loadFailedMessages()" title="تحديث السجل الآن">
+          🔄
+        </button>
+      </div>
+    </div>
+
+    <!-- Filter & Search Controls -->
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:0.8rem;margin-bottom:1rem;flex-wrap:wrap;">
+      <div style="display:flex;gap:0.4rem;align-items:center;flex-wrap:wrap;">
+        <button class="btn btn-sm btn-ghost filter-btn active" id="filterTabPending" onclick="setFailedFilter('pending')">
+          ⏳ المعلقة فقط (<span id="countPendingTab">0</span>)
+        </button>
+        <button class="btn btn-sm btn-ghost filter-btn" id="filterTabAll" onclick="setFailedFilter('all')">
+          📋 الكل (<span id="countAllTab">0</span>)
+        </button>
+        <button class="btn btn-sm btn-ghost filter-btn" id="filterTabResolved" onclick="setFailedFilter('resolved')">
+          ✅ المكتملة (<span id="countResolvedTab">0</span>)
+        </button>
+      </div>
+      <div style="flex:1;max-width:320px;min-width:200px;">
+        <input type="text" class="form-input" id="failedSearchInput" placeholder="🔍 بحث بالرقم، الاسم، أو الكود..." style="padding:0.42rem 0.75rem;font-size:0.82rem;" oninput="onFailedSearchChange()">
+      </div>
+    </div>
+
+    <!-- Failed Messages Container -->
+    <div class="templates-list" id="failedMessagesList">
+      <div class="empty-state">
+        <div class="empty-state-icon">🎉</div>
+        <div class="empty-state-text">لا توجد رسائل متعثرة</div>
+        <div class="empty-state-sub">جميع رسائل واتساب تم إرسالها بنجاح دون أي مشاكل</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Test Message Card -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">
+        <div class="card-title-icon amber">🧪</div>
+        إرسال رسالة تجريبية
+      </div>
+    </div>
+    <div class="grid-2">
+      <div>
+        <div class="form-group">
+          <label class="form-label">رقم الهاتف</label>
+          <input type="text" class="form-input" id="testPhone" placeholder="01xxxxxxxxx" dir="ltr">
+        </div>
+        <div class="form-group">
+          <label class="form-label">الرسالة</label>
+          <textarea class="form-textarea" id="testMessage" placeholder="اكتب رسالة تجريبية..." rows="3"></textarea>
+        </div>
+      </div>
+      <div>
+        <div class="form-group">
+          <label class="form-label">مرفق (اختياري)</label>
+          <div class="media-upload-zone" id="testUploadZone" onclick="document.getElementById('testFileInput').click()">
+            <div class="upload-icon">📎</div>
+            <div class="upload-text">اسحب ملف هنا أو اضغط للاختيار</div>
+            <div class="upload-hint">PDF, صور (حد أقصى 10MB)</div>
+          </div>
+          <input type="file" id="testFileInput" accept="image/*,.pdf" style="display:none" onchange="handleTestFileSelect(event)">
+          <div id="testMediaPreview" style="display:none;"></div>
+        </div>
+        <div style="margin-top:0.4rem;margin-bottom:0.6rem;">
+          <label style="display:flex;align-items:center;gap:0.5rem;font-size:0.8rem;color:var(--text-secondary);cursor:pointer;">
+            <input type="checkbox" id="testSendOnce" style="accent-color:#ec4899;width:15px;height:15px;">
+            <span>🔂 إرسال مرة واحدة فقط (تخطي إذا سبق الإرسال)</span>
+          </label>
+        </div>
+        <button class="btn btn-primary" onclick="sendTestMessage()" id="btnSendTest" style="width:100%;justify-content:center;margin-top:0.2rem;">
+          📨 إرسال تجريبي
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Template Modal -->
+<div class="modal-overlay" id="templateModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 class="modal-title" id="modalTitle">➕ قالب رسالة جديد</h2>
+      <button class="modal-close" onclick="closeTemplateModal()">&times;</button>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">اسم القالب</label>
+      <input type="text" class="form-input" id="tplName" placeholder="مثال: رسالة ترحيبية">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">نوع القالب</label>
+      <select class="form-select" id="tplType">
+        <option value="on_register">عند تسجيل عميل جديد</option>
+        <option value="on_checkin">عند تسجيل الدخول</option>
+        <option value="on_checkout">عند تسجيل الخروج</option>
+        <option value="manual">إرسال يدوي فقط</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">نص الرسالة</label>
+      <textarea class="form-textarea" id="tplMessage" placeholder="مرحباً {{name}}! أهلاً بك في MIX POINT 🎉" rows="5"></textarea>
+      <div class="form-hint">استخدم المتغيرات أدناه لتخصيص الرسالة:</div>
+      <div class="variables-bar">
+        <span class="var-tag" onclick="insertVar('name')">{{name}}</span>
+        <span class="var-tag" onclick="insertVar('id')">{{id}}</span>
+        <span class="var-tag" onclick="insertVar('phone')">{{phone}}</span>
+        <span class="var-tag" onclick="insertVar('wifiCode')">{{wifiCode}}</span>
+        <span class="var-tag" onclick="insertVar('duration')">{{duration}}</span>
+        <span class="var-tag" onclick="insertVar('total')">{{total}}</span>
+        <span class="var-tag" onclick="insertVar('hourlyRate')">{{hourlyRate}}</span>
+        <span class="var-tag" onclick="insertVar('date')">{{date}}</span>
+        <span class="var-tag" onclick="insertVar('time')">{{time}}</span>
+      </div>
+    </div>
+
+    <div class="form-group" id="attachBarcodeGroup">
+      <label style="display:flex;align-items:center;gap:0.6rem;cursor:pointer;font-size:0.85rem;color:var(--text-secondary);">
+        <input type="checkbox" id="tplAttachBarcode" checked style="accent-color:var(--accent-whatsapp);width:16px;height:16px;">
+        <span>إرفاق صورة باركود العميل تلقائياً (عند عدم إرفاق ملف مخصص)</span>
+      </label>
+    </div>
+
+    <div class="form-group" id="sendOnceGroup" style="background:rgba(236,72,153,0.06);padding:0.75rem 0.9rem;border-radius:var(--radius-sm);border:1px solid rgba(236,72,153,0.2);">
+      <label style="display:flex;align-items:center;gap:0.6rem;cursor:pointer;font-size:0.85rem;color:var(--text-primary);font-weight:700;">
+        <input type="checkbox" id="tplSendOnce" style="accent-color:#ec4899;width:17px;height:17px;">
+        <span>🔂 إرسال مرة واحدة فقط لكل عميل (عدم تكرار الإرسال)</span>
+      </label>
+      <div class="form-hint" style="margin-right:25px;color:var(--text-secondary);font-size:0.75rem;margin-top:0.25rem;">
+        إذا تم تفعيل هذا الخيار، سيتم إرسال هذا القالب للعميل أول مرة فقط (مثلاً في أول زيارة أو تسجيل)، ولن يُكرر إرساله لنفس الرقم في المرات القادمة.
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">مرفق (اختياري)</label>
+      <div class="media-upload-zone" id="tplUploadZone" onclick="document.getElementById('tplFileInput').click()">
+        <div class="upload-icon">📁</div>
+        <div class="upload-text">اسحب ملف هنا أو اضغط للاختيار</div>
+        <div class="upload-hint">صور (PNG, JPG) أو PDF — حد أقصى 10MB</div>
+      </div>
+      <input type="file" id="tplFileInput" accept="image/*,.pdf" style="display:none" onchange="handleTplFileSelect(event)">
+      <div id="tplMediaPreview" style="display:none;"></div>
+    </div>
+
+    <div class="form-group" id="sendModeGroup" style="display:none;">
+      <label class="form-label">طريقة الإرسال</label>
+      <div class="send-mode-options">
+        <label class="send-mode-option active" onclick="selectSendMode('with_caption')">
+          <input type="radio" name="sendMode" value="with_caption" checked>
+          <span class="send-mode-label">📎 مرفق + رسالة</span>
+          <span class="send-mode-desc">إرسال الملف مع الرسالة كتعليق</span>
+        </label>
+        <label class="send-mode-option" onclick="selectSendMode('separate')">
+          <input type="radio" name="sendMode" value="separate">
+          <span class="send-mode-label">📄 رسائل منفصلة</span>
+          <span class="send-mode-desc">إرسال الرسالة أولاً ثم الملف</span>
+        </label>
+        <label class="send-mode-option" onclick="selectSendMode('media_only')">
+          <input type="radio" name="sendMode" value="media_only">
+          <span class="send-mode-label">🖼️ ملف فقط</span>
+          <span class="send-mode-desc">إرسال الملف بدون رسالة نصية</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" style="display:flex;align-items:center;gap:0.5rem;">
+        <span>ترتيب الإرسال</span>
+      </label>
+      <input type="number" class="form-input" id="tplOrder" value="1" min="1" max="99" style="width:80px;">
+      <div class="form-hint">الرسائل تُرسل حسب الترتيب من الأصغر للأكبر</div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn btn-primary" onclick="saveTemplate()" id="btnSaveTemplate">
+        💾 حفظ القالب
+      </button>
+      <button class="btn btn-ghost" onclick="closeTemplateModal()">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- Disconnect Confirm Modal -->
+<div class="modal-overlay" id="disconnectModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 class="modal-title">🔌 تأكيد قطع الاتصال</h2>
+      <button class="modal-close" onclick="closeDisconnectModal()">&times;</button>
+    </div>
+    <p class="confirm-text">
+      هل أنت متأكد من قطع الاتصال بواتساب؟<br>
+      سيتم حذف الجلسة الحالية وستحتاج لمسح كود QR مرة أخرى للاتصال.
+    </p>
+    <div class="modal-footer">
+      <button class="btn btn-danger" onclick="disconnectClient()">نعم، قطع الاتصال</button>
+      <button class="btn btn-ghost" onclick="closeDisconnectModal()">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+  const API_BASE = window.location.origin;
+  let templates = [];
+  let editingTemplateId = null;
+  let tplMediaData = null; // { base64, mimeType, filename, size }
+  let testMediaData = null;
+  let statusPollTimer = null;
+  let failedMessages = [];
+  let failedFilter = 'pending';
+  let failedSearchQuery = '';
+
+  // =====================================================
+  // INIT
+  // =====================================================
+  document.addEventListener('DOMContentLoaded', () => {
+    loadTemplates();
+    loadFailedMessages();
+    refreshStatus();
+    startStatusPolling();
+    setupDragDrop('tplUploadZone', 'tplFileInput');
+    setupDragDrop('testUploadZone', 'testFileInput');
+  });
+
+  // =====================================================
+  // STATUS POLLING
+  // =====================================================
+  function startStatusPolling() {
+    if (statusPollTimer) clearInterval(statusPollTimer);
+    statusPollTimer = setInterval(refreshStatus, 5000);
+  }
+
+  async function refreshStatus() {
+    try {
+      const res = await fetch(`${API_BASE}/api/status`);
+      const data = await res.json();
+      updateStatusUI(data);
+    } catch (err) {
+      updateStatusUI({ status: 'disconnected', state: 'error', ready: false, lastError: 'لا يمكن الاتصال بالسيرفر' });
+    }
+  }
+
+  function updateStatusUI(data) {
+    const dot = document.getElementById('statusDot');
+    const text = document.getElementById('statusText');
+    const sub = document.getElementById('statusSub');
+    const badge = document.getElementById('connectionBadge');
+    const btnDisconnect = document.getElementById('btnDisconnect');
+    const btnReconnect = document.getElementById('btnReconnect');
+    const qrContent = document.getElementById('qrContent');
+
+    dot.className = 'status-dot';
+
+    if (data.ready) {
+      dot.classList.add('connected');
+      text.textContent = '✅ متصل بواتساب';
+      sub.textContent = `وقت التشغيل: ${formatUptime(data.uptime)}`;
+      badge.textContent = 'متصل';
+      badge.style.color = 'var(--accent-emerald)';
+      badge.style.background = 'rgba(16, 185, 129, 0.12)';
+      badge.style.borderColor = 'rgba(16, 185, 129, 0.2)';
+      btnDisconnect.style.display = '';
+      btnReconnect.style.display = 'none';
+
+      qrContent.innerHTML = `
+        <div class="connected-badge">
+          <div class="connected-icon">✅</div>
+          <div class="connected-text">واتساب متصل وجاهز!</div>
+          <div class="connected-sub">الرسائل ستُرسل تلقائياً عند تسجيل العملاء</div>
+        </div>
+      `;
+    } else if (data.state === 'waiting_for_auth' && data.qr) {
+      dot.classList.add('waiting');
+      text.textContent = '⏳ في انتظار مسح كود QR';
+      sub.textContent = 'افتح واتساب على هاتفك وامسح الكود';
+      badge.textContent = 'في انتظار المسح';
+      badge.style.color = 'var(--accent-amber)';
+      badge.style.background = 'rgba(245, 158, 11, 0.12)';
+      badge.style.borderColor = 'rgba(245, 158, 11, 0.2)';
+      btnDisconnect.style.display = 'none';
+      btnReconnect.style.display = 'none';
+
+      // Generate QR image from the QR string
+      qrContent.innerHTML = `
+        <div class="qr-container">
+          <div class="qr-box">
+            <img id="qrImage" alt="QR Code" src="">
+          </div>
+          <div class="qr-instructions">
+            <strong>1.</strong> افتح واتساب على هاتفك<br>
+            <strong>2.</strong> اذهب إلى الإعدادات ← الأجهزة المرتبطة<br>
+            <strong>3.</strong> اضغط "ربط جهاز" وامسح الكود
+          </div>
+        </div>
+      `;
+      // Fetch QR as image
+      fetchQRImage();
+    } else if (data.state === 'starting' || data.state === 'authenticating') {
+      dot.classList.add('starting');
+      text.textContent = '⚡ جاري الاتصال...';
+      sub.textContent = data.state === 'authenticating' ? 'تم التحقق، جاري تحميل الجلسة...' : 'جاري تشغيل المتصفح...';
+      badge.textContent = 'جاري التشغيل';
+      badge.style.color = 'var(--accent-cyan)';
+      badge.style.background = 'rgba(6, 182, 212, 0.12)';
+      badge.style.borderColor = 'rgba(6, 182, 212, 0.2)';
+      btnDisconnect.style.display = 'none';
+      btnReconnect.style.display = 'none';
+
+      qrContent.innerHTML = `
+        <div class="empty-state">
+          <div class="empty-state-icon"><div class="spinner" style="width:40px;height:40px;border-width:3px;"></div></div>
+          <div class="empty-state-text">جاري الاتصال بواتساب...</div>
+        </div>
+      `;
+    } else {
+      dot.classList.add('disconnected');
+      text.textContent = '❌ غير متصل';
+      sub.textContent = data.lastError || 'الاتصال مقطوع';
+      badge.textContent = 'غير متصل';
+      badge.style.color = 'var(--accent-red)';
+      badge.style.background = 'rgba(239, 68, 68, 0.12)';
+      badge.style.borderColor = 'rgba(239, 68, 68, 0.2)';
+      btnDisconnect.style.display = 'none';
+      btnReconnect.style.display = '';
+
+      qrContent.innerHTML = `
+        <div class="empty-state">
+          <div class="empty-state-icon">😴</div>
+          <div class="empty-state-text">واتساب غير متصل</div>
+          <div class="empty-state-sub">${data.lastError || 'اضغط "إعادة الاتصال" لإعادة المحاولة'}</div>
+        </div>
+      `;
+    }
+
+    // Update stats
+    document.getElementById('statUptime').textContent = data.uptime ? formatUptime(data.uptime) : '-';
+    
+    // Update pending failed messages count if reported
+    if (typeof data.pendingFailedCount === 'number') {
+      const statFailed = document.getElementById('statFailed');
+      if (statFailed) {
+        statFailed.textContent = data.pendingFailedCount;
+        statFailed.style.color = data.pendingFailedCount > 0 ? 'var(--accent-red)' : 'var(--accent-emerald)';
+      }
+      const banner = document.getElementById('failedAlertBanner');
+      if (banner) {
+        banner.style.display = data.pendingFailedCount > 0 ? 'flex' : 'none';
+        if (data.pendingFailedCount > 0) {
+          const alertTitle = document.getElementById('failedAlertTitle');
+          if (alertTitle) alertTitle.textContent = `يوجد ${data.pendingFailedCount} رسالة لم تصل للعملاء بسبب خطأ في الإرسال!`;
+        }
+      }
+    }
+
+    updateTemplateStats();
+  }
+
+  async function fetchQRImage() {
+    try {
+      const res = await fetch(`${API_BASE}/api/qr-image`);
+      const data = await res.json();
+      if (data.success && data.qrImageDataUrl) {
+        const img = document.getElementById('qrImage');
+        if (img) img.src = data.qrImageDataUrl;
+      }
+    } catch (err) {
+      console.warn('Could not fetch QR image:', err);
+    }
+  }
+
+  function formatUptime(seconds) {
+    if (!seconds) return '-';
+    const h = Math.floor(seconds / 3600);
+    const m = Math.floor((seconds % 3600) / 60);
+    const s = seconds % 60;
+    if (h > 0) return `${h}س ${m}د`;
+    if (m > 0) return `${m}د ${s}ث`;
+    return `${s}ث`;
+  }
+
+  // =====================================================
+  // DISCONNECT / RECONNECT
+  // =====================================================
+  function showDisconnectConfirm() {
+    document.getElementById('disconnectModal').classList.add('active');
+  }
+  function closeDisconnectModal() {
+    document.getElementById('disconnectModal').classList.remove('active');
+  }
+
+  async function disconnectClient() {
+    closeDisconnectModal();
+    try {
+      showToast('جاري قطع الاتصال...', 'info');
+      await fetch(`${API_BASE}/api/logout`, { method: 'POST' });
+      showToast('تم قطع الاتصال بنجاح', 'success');
+      setTimeout(refreshStatus, 2000);
+    } catch (err) {
+      showToast('خطأ في قطع الاتصال: ' + err.message, 'error');
+    }
+  }
+
+  async function reconnectClient() {
+    try {
+      showToast('جاري إعادة الاتصال...', 'info');
+      await fetch(`${API_BASE}/api/reconnect`, { method: 'POST' });
+      showToast('تم إرسال أمر إعادة الاتصال', 'success');
+      setTimeout(refreshStatus, 3000);
+    } catch (err) {
+      showToast('خطأ: ' + err.message, 'error');
+    }
+  }
+
+  // =====================================================
+  // TEMPLATES MANAGEMENT
+  // =====================================================
+  async function loadTemplates() {
+    try {
+      const res = await fetch(`${API_BASE}/api/templates`);
+      const data = await res.json();
+      templates = data.templates || [];
+      renderTemplates();
+      updateTemplateStats();
+    } catch (err) {
+      console.error('Failed to load templates:', err);
+    }
+  }
+
+  function renderTemplates() {
+    const container = document.getElementById('templatesList');
+    if (!templates.length) {
+      container.innerHTML = `
+        <div class="empty-state">
+          <div class="empty-state-icon">📭</div>
+          <div class="empty-state-text">لا توجد قوالب رسائل بعد</div>
+          <div class="empty-state-sub">أضف قالب رسالة لإرساله تلقائياً عند تسجيل عميل جديد</div>
+        </div>
+      `;
+      return;
+    }
+
+    const typeLabels = {
+      'on_register': '📝 عند التسجيل',
+      'on_checkin': '🟢 عند الدخول',
+      'on_checkout': '🔴 عند الخروج',
+      'manual': '✋ يدوي'
+    };
+
+    container.innerHTML = templates
+      .sort((a, b) => (a.order || 1) - (b.order || 1))
+      .map(t => {
+        const hasMedia = t.mediaFilename;
+        const mediaTag = hasMedia ?
+          `<span class="template-meta-tag meta-tag-media">📎 ${t.mediaFilename}</span>` : '';
+        const sendModeLabels = {
+          'with_caption': 'مرفق + رسالة',
+          'separate': 'رسائل منفصلة',
+          'media_only': 'ملف فقط'
+        };
+        const modeTag = hasMedia && t.sendMode ?
+          `<span class="template-meta-tag meta-tag-order">📤 ${sendModeLabels[t.sendMode] || t.sendMode}</span>` : '';
+        const onceTag = t.sendOnce ?
+          `<span class="template-meta-tag" style="background:rgba(236,72,153,0.12);color:#ec4899;border:1px solid rgba(236,72,153,0.25);" title="يُرسل مرة واحدة فقط لكل رقم">🔂 مرة واحدة (${(t.sentLog || []).length} مستلم)</span>` : '';
+        const resetBtn = (t.sendOnce && t.sentLog && t.sentLog.length > 0) ?
+          `<button class="btn btn-ghost btn-sm" style="padding:0.15rem 0.5rem;font-size:0.7rem;color:var(--text-muted);border:1px dashed rgba(236,72,153,0.3);" onclick="resetTemplateLog('${t.id}')" title="تصفير سجل المستلمين لإمكانية الإرسال لهم مجدداً">🔄 تصفير</button>` : '';
+
+        return `
+          <div class="template-item" id="tpl-${t.id}">
+            <div class="template-item-header">
+              <div class="template-name">
+                <span>${t.name || 'بدون اسم'}</span>
+                <span style="font-size:0.72rem;color:var(--text-muted);font-weight:400;">#${t.order || 1}</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:0.6rem;">
+                <div class="template-actions">
+                  <button class="btn btn-ghost btn-icon btn-sm" onclick="editTemplate('${t.id}')" title="تعديل">✏️</button>
+                  <button class="btn btn-ghost btn-icon btn-sm" onclick="deleteTemplate('${t.id}')" title="حذف">🗑️</button>
+                </div>
+                <button class="template-toggle ${t.enabled ? 'active' : ''}" onclick="toggleTemplate('${t.id}')" title="${t.enabled ? 'إيقاف' : 'تفعيل'}"></button>
+              </div>
+            </div>
+            <div class="template-preview">${escapeHtml(t.message || '')}</div>
+            <div class="template-meta">
+              <span class="template-meta-tag meta-tag-type">${typeLabels[t.type] || t.type}</span>
+              ${mediaTag}
+              ${modeTag}
+              ${onceTag}
+              ${resetBtn}
+            </div>
+          </div>
+        `;
+      }).join('');
+  }
+
+  function updateTemplateStats() {
+    document.getElementById('statTemplates').textContent = templates.length;
+    document.getElementById('statActive').textContent = templates.filter(t => t.enabled).length;
+    document.getElementById('statMedia').textContent = templates.filter(t => t.mediaFilename).length;
+  }
+
+  // =====================================================
+  // TEMPLATE MODAL
+  // =====================================================
+  function openTemplateModal(template = null) {
+    editingTemplateId = template ? template.id : null;
+    document.getElementById('modalTitle').textContent = template ? '✏️ تعديل القالب' : '➕ قالب رسالة جديد';
+    document.getElementById('tplName').value = template ? template.name : '';
+    document.getElementById('tplType').value = template ? template.type : 'on_register';
+    document.getElementById('tplMessage').value = template ? template.message : '';
+    document.getElementById('tplOrder').value = template ? (template.order || 1) : (templates.length + 1);
+    document.getElementById('tplAttachBarcode').checked = template ? (template.attachBarcode !== false) : true;
+    document.getElementById('tplSendOnce').checked = Boolean(template && template.sendOnce);
+
+    // Reset media
+    tplMediaData = null;
+    document.getElementById('tplMediaPreview').style.display = 'none';
+    document.getElementById('tplMediaPreview').innerHTML = '';
+    document.getElementById('sendModeGroup').style.display = 'none';
+    document.getElementById('tplUploadZone').style.display = '';
+
+    // If editing with media
+    if (template && template.mediaFilename) {
+      tplMediaData = {
+        base64: template.mediaBase64,
+        mimeType: template.mediaMimeType,
+        filename: template.mediaFilename,
+        size: template.mediaSize || 0
+      };
+      showMediaPreview('tpl', tplMediaData);
+      document.getElementById('sendModeGroup').style.display = '';
+      selectSendMode(template.sendMode || 'with_caption');
+    }
+
+    document.getElementById('templateModal').classList.add('active');
+    document.getElementById('tplName').focus();
+  }
+
+  function closeTemplateModal() {
+    document.getElementById('templateModal').classList.remove('active');
+    editingTemplateId = null;
+    tplMediaData = null;
+  }
+
+  async function saveTemplate() {
+    const name = document.getElementById('tplName').value.trim();
+    const type = document.getElementById('tplType').value;
+    const message = document.getElementById('tplMessage').value.trim();
+    const order = parseInt(document.getElementById('tplOrder').value) || 1;
+    const sendMode = document.querySelector('input[name="sendMode"]:checked')?.value || 'with_caption';
+    const attachBarcode = document.getElementById('tplAttachBarcode').checked;
+    const sendOnce = document.getElementById('tplSendOnce').checked;
+
+    if (!name) { showToast('يرجى إدخال اسم القالب', 'error'); return; }
+    if (!message && (!tplMediaData || sendMode !== 'media_only')) {
+      showToast('يرجى إدخال نص الرسالة', 'error');
+      return;
+    }
+
+    const payload = {
+      name, type, message, order, sendMode,
+      enabled: true,
+      attachBarcode,
+      sendOnce,
+      mediaBase64: tplMediaData?.base64 || null,
+      mediaMimeType: tplMediaData?.mimeType || null,
+      mediaFilename: tplMediaData?.filename || null,
+      mediaSize: tplMediaData?.size || 0
+    };
+
+    if (editingTemplateId) {
+      payload.id = editingTemplateId;
+    }
+
+    try {
+      const btn = document.getElementById('btnSaveTemplate');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span> جاري الحفظ...';
+
+      const url = editingTemplateId
+        ? `${API_BASE}/api/templates/${editingTemplateId}`
+        : `${API_BASE}/api/templates`;
+      const method = editingTemplateId ? 'PUT' : 'POST';
+
+      const res = await fetch(url, {
+        method,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+
+      const data = await res.json();
+      if (data.success) {
+        showToast(editingTemplateId ? 'تم تحديث القالب بنجاح' : 'تم إضافة القالب بنجاح', 'success');
+        closeTemplateModal();
+        loadTemplates();
+      } else {
+        showToast('خطأ: ' + (data.message || 'فشل الحفظ'), 'error');
+      }
+    } catch (err) {
+      showToast('خطأ في الاتصال: ' + err.message, 'error');
+    } finally {
+      const btn = document.getElementById('btnSaveTemplate');
+      btn.disabled = false;
+      btn.innerHTML = '💾 حفظ القالب';
+    }
+  }
+
+  function editTemplate(id) {
+    const tpl = templates.find(t => t.id === id);
+    if (tpl) openTemplateModal(tpl);
+  }
+
+  async function deleteTemplate(id) {
+    if (!confirm('هل أنت متأكد من حذف هذا القالب؟')) return;
+    try {
+      await fetch(`${API_BASE}/api/templates/${id}`, { method: 'DELETE' });
+      showToast('تم حذف القالب', 'success');
+      loadTemplates();
+    } catch (err) {
+      showToast('خطأ في الحذف: ' + err.message, 'error');
+    }
+  }
+
+  async function resetTemplateLog(id) {
+    if (!confirm('هل تريد تصفير سجل المستلمين لهذا القالب؟ سيمكن إرساله للعملاء الذين استلموه مسبقاً مرة أخرى.')) return;
+    try {
+      const res = await fetch(`${API_BASE}/api/templates/${id}/reset-log`, { method: 'POST' });
+      const data = await res.json();
+      if (data.success) {
+        showToast('تم تصفير سجل المستلمين بنجاح', 'success');
+        loadTemplates();
+      } else {
+        showToast('خطأ: ' + (data.message || 'فشل التصفير'), 'error');
+      }
+    } catch (err) {
+      showToast('خطأ: ' + err.message, 'error');
+    }
+  }
+
+  async function toggleTemplate(id) {
+    const tpl = templates.find(t => t.id === id);
+    if (!tpl) return;
+    try {
+      await fetch(`${API_BASE}/api/templates/${id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...tpl, enabled: !tpl.enabled })
+      });
+      loadTemplates();
+    } catch (err) {
+      showToast('خطأ: ' + err.message, 'error');
+    }
+  }
+
+  // =====================================================
+  // VARIABLES
+  // =====================================================
+  function insertVar(varName) {
+    const textarea = document.getElementById('tplMessage');
+    const start = textarea.selectionStart;
+    const end = textarea.selectionEnd;
+    const text = textarea.value;
+    const varText = `{{${varName}}}`;
+    textarea.value = text.substring(0, start) + varText + text.substring(end);
+    textarea.setSelectionRange(start + varText.length, start + varText.length);
+    textarea.focus();
+  }
+
+  // =====================================================
+  // MEDIA HANDLING
+  // =====================================================
+  function handleTplFileSelect(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    processFile(file, 'tpl');
+  }
+
+  function handleTestFileSelect(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    processFile(file, 'test');
+  }
+
+  function processFile(file, prefix) {
+    if (file.size > 10 * 1024 * 1024) {
+      showToast('حجم الملف يتجاوز 10MB', 'error');
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const base64Full = e.target.result;
+      const base64Data = base64Full.split(',')[1];
+      const mediaObj = {
+        base64: base64Data,
+        mimeType: file.type,
+        filename: file.name,
+        size: file.size,
+        dataUrl: base64Full
+      };
+
+      if (prefix === 'tpl') {
+        tplMediaData = mediaObj;
+        document.getElementById('sendModeGroup').style.display = '';
+      } else {
+        testMediaData = mediaObj;
+      }
+
+      showMediaPreview(prefix, mediaObj);
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function showMediaPreview(prefix, mediaObj) {
+    const container = document.getElementById(`${prefix}MediaPreview`);
+    const isImage = mediaObj.mimeType && mediaObj.mimeType.startsWith('image/');
+    const sizeStr = (mediaObj.size / 1024).toFixed(1) + ' KB';
+
+    container.style.display = '';
+    container.innerHTML = `
+      <div class="media-preview">
+        ${isImage
+          ? `<img class="media-preview-img" src="${mediaObj.dataUrl || ('data:' + mediaObj.mimeType + ';base64,' + mediaObj.base64)}" alt="preview">`
+          : `<div class="media-preview-icon">📄</div>`
+        }
+        <div class="media-preview-info">
+          <div class="media-preview-name">${mediaObj.filename}</div>
+          <div class="media-preview-size">${sizeStr}</div>
+        </div>
+        <button class="btn btn-ghost btn-icon btn-sm" onclick="removeMedia('${prefix}')" title="إزالة">✕</button>
+      </div>
+    `;
+
+    // Hide the upload zone
+    document.getElementById(`${prefix}UploadZone`).style.display = 'none';
+  }
+
+  function removeMedia(prefix) {
+    if (prefix === 'tpl') {
+      tplMediaData = null;
+      document.getElementById('sendModeGroup').style.display = 'none';
+    } else {
+      testMediaData = null;
+    }
+    document.getElementById(`${prefix}MediaPreview`).style.display = 'none';
+    document.getElementById(`${prefix}MediaPreview`).innerHTML = '';
+    document.getElementById(`${prefix}UploadZone`).style.display = '';
+    document.getElementById(`${prefix}FileInput`).value = '';
+  }
+
+  function setupDragDrop(zoneId, inputId) {
+    const zone = document.getElementById(zoneId);
+    if (!zone) return;
+    zone.addEventListener('dragover', (e) => { e.preventDefault(); zone.classList.add('dragover'); });
+    zone.addEventListener('dragleave', () => zone.classList.remove('dragover'));
+    zone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      zone.classList.remove('dragover');
+      const file = e.dataTransfer.files[0];
+      if (file) {
+        const prefix = zoneId.replace('UploadZone', '');
+        processFile(file, prefix);
+      }
+    });
+  }
+
+  function selectSendMode(mode) {
+    document.querySelectorAll('.send-mode-option').forEach(el => el.classList.remove('active'));
+    const radio = document.querySelector(`input[name="sendMode"][value="${mode}"]`);
+    if (radio) {
+      radio.checked = true;
+      radio.closest('.send-mode-option').classList.add('active');
+    }
+  }
+
+  // =====================================================
+  // TEST MESSAGE
+  // =====================================================
+  async function sendTestMessage() {
+    const phone = document.getElementById('testPhone').value.trim();
+    const message = document.getElementById('testMessage').value.trim();
+
+    if (!phone) { showToast('يرجى إدخال رقم الهاتف', 'error'); return; }
+    if (!message && !testMediaData) { showToast('يرجى إدخال رسالة أو إرفاق ملف', 'error'); return; }
+
+    const btn = document.getElementById('btnSendTest');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span> جاري الإرسال...';
+
+    try {
+      const sendOnce = document.getElementById('testSendOnce')?.checked || false;
+      const payload = {
+        phone,
+        message: message || '',
+        sendOnce,
+        mediaBase64: testMediaData?.base64 || undefined,
+        mediaMimeType: testMediaData?.mimeType || undefined,
+        mediaFilename: testMediaData?.filename || undefined
+      };
+
+      const res = await fetch(`${API_BASE}/api/send`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+
+      const data = await res.json();
+      if (data.success) {
+        if (data.skipped) {
+          showToast('ℹ️ ' + (data.message || 'تم تخطي الإرسال - مسجل مسبقاً'), 'info');
+        } else {
+          showToast('✅ تم إرسال الرسالة بنجاح!', 'success');
+        }
+      } else {
+        showToast('❌ ' + (data.message || 'فشل الإرسال'), 'error');
+      }
+    } catch (err) {
+      showToast('خطأ في الاتصال: ' + err.message, 'error');
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = '📨 إرسال تجريبي';
+    }
+  }
+
+  // =====================================================
+  // TOAST
+  // =====================================================
+  function showToast(message, type = 'info') {
+    const container = document.getElementById('toastContainer');
+    const icons = { success: '✅', error: '❌', info: 'ℹ️' };
+    const toast = document.createElement('div');
+    toast.className = `toast ${type}`;
+    toast.innerHTML = `${icons[type] || ''} ${message}`;
+    container.appendChild(toast);
+    setTimeout(() => toast.remove(), 3500);
+  }
+
+  // =====================================================
+  // FAILED MESSAGES LOG & RETRY QUEUE
+  // =====================================================
+  async function loadFailedMessages() {
+    try {
+      const res = await fetch(`${API_BASE}/api/failed-messages`);
+      const data = await res.json();
+      failedMessages = data.messages || [];
+      updateFailedStats(data);
+      renderFailedMessages();
+    } catch (err) {
+      console.warn('Failed to load failed messages queue:', err);
+    }
+  }
+
+  function updateFailedStats(data) {
+    const pendingCount = (data && typeof data.pendingCount === 'number')
+      ? data.pendingCount
+      : failedMessages.filter(m => m.status === 'pending' || m.status === 'retry_failed').length;
+    const resolvedCount = (data && typeof data.resolvedCount === 'number')
+      ? data.resolvedCount
+      : failedMessages.filter(m => m.status === 'resolved').length;
+    const totalCount = failedMessages.length;
+
+    const badge = document.getElementById('failedQueueBadge');
+    if (badge) {
+      badge.textContent = `${pendingCount} معلقة`;
+      badge.style.color = pendingCount > 0 ? 'var(--accent-red)' : 'var(--accent-emerald)';
+      badge.style.background = pendingCount > 0 ? 'rgba(239, 68, 68, 0.12)' : 'rgba(16, 185, 129, 0.12)';
+      badge.style.borderColor = pendingCount > 0 ? 'rgba(239, 68, 68, 0.25)' : 'rgba(16, 185, 129, 0.25)';
+    }
+
+    const retryAllCount = document.getElementById('retryAllCount');
+    if (retryAllCount) retryAllCount.textContent = pendingCount;
+
+    const countPendingTab = document.getElementById('countPendingTab');
+    if (countPendingTab) countPendingTab.textContent = pendingCount;
+
+    const countAllTab = document.getElementById('countAllTab');
+    if (countAllTab) countAllTab.textContent = totalCount;
+
+    const countResolvedTab = document.getElementById('countResolvedTab');
+    if (countResolvedTab) countResolvedTab.textContent = resolvedCount;
+
+    const btnRetryAll = document.getElementById('btnRetryAll');
+    if (btnRetryAll) btnRetryAll.disabled = (pendingCount === 0);
+
+    const banner = document.getElementById('failedAlertBanner');
+    if (banner) {
+      banner.style.display = pendingCount > 0 ? 'flex' : 'none';
+      if (pendingCount > 0) {
+        const titleEl = document.getElementById('failedAlertTitle');
+        if (titleEl) titleEl.textContent = `يوجد ${pendingCount} رسالة لم تصل للعملاء بسبب خطأ في الإرسال!`;
+      }
+    }
+
+    const statFailed = document.getElementById('statFailed');
+    if (statFailed) {
+      statFailed.textContent = pendingCount;
+      statFailed.style.color = pendingCount > 0 ? 'var(--accent-red)' : 'var(--accent-emerald)';
+    }
+  }
+
+  function setFailedFilter(filter) {
+    failedFilter = filter;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    const tabMap = { pending: 'filterTabPending', all: 'filterTabAll', resolved: 'filterTabResolved' };
+    const tab = document.getElementById(tabMap[filter]);
+    if (tab) tab.classList.add('active');
+    renderFailedMessages();
+  }
+
+  function onFailedSearchChange() {
+    failedSearchQuery = (document.getElementById('failedSearchInput')?.value || '').trim().toLowerCase();
+    renderFailedMessages();
+  }
+
+  function renderFailedMessages() {
+    const container = document.getElementById('failedMessagesList');
+    if (!container) return;
+
+    let filtered = failedMessages.slice();
+
+    if (failedFilter === 'pending') {
+      filtered = filtered.filter(m => m.status === 'pending' || m.status === 'retry_failed');
+    } else if (failedFilter === 'resolved') {
+      filtered = filtered.filter(m => m.status === 'resolved');
+    }
+
+    if (failedSearchQuery) {
+      filtered = filtered.filter(m => {
+        const phone = String(m.phone || '').toLowerCase();
+        const name = String(m.customerName || '').toLowerCase();
+        const code = String(m.customerId || '').toLowerCase();
+        const tpl = String(m.templateName || '').toLowerCase();
+        const text = String(m.message || '').toLowerCase();
+        return phone.includes(failedSearchQuery) ||
+               name.includes(failedSearchQuery) ||
+               code.includes(failedSearchQuery) ||
+               tpl.includes(failedSearchQuery) ||
+               text.includes(failedSearchQuery);
+      });
+    }
+
+    if (!filtered.length) {
+      const emptyMsg = failedFilter === 'pending'
+        ? 'لا توجد أي رسائل معلقة حالياً'
+        : 'لا توجد رسائل مطابقة للبحث';
+      container.innerHTML = `
+        <div class="empty-state">
+          <div class="empty-state-icon">${failedFilter === 'pending' ? '🎉' : '🔍'}</div>
+          <div class="empty-state-text">${emptyMsg}</div>
+          <div class="empty-state-sub">${failedFilter === 'pending' ? 'جميع الرسائل تم تسليمها بنجاح' : 'جرب تغيير كلمة البحث أو الفلتر'}</div>
+        </div>
+      `;
+      return;
+    }
+
+    const statusLabels = {
+      'pending': '<span class="template-meta-tag status-badge-pending">⏳ بانتظار الإرسال</span>',
+      'retry_failed': '<span class="template-meta-tag status-badge-failed">❌ فشلت المحاولة مجدداً</span>',
+      'resolved': '<span class="template-meta-tag status-badge-resolved">✅ تم الإرسال بنجاح</span>'
+    };
+
+    container.innerHTML = filtered.map(item => {
+      const isPending = item.status === 'pending' || item.status === 'retry_failed';
+      const statusTag = statusLabels[item.status] || `<span class="template-meta-tag">${item.status}</span>`;
+      const custName = item.customerName ? ` • ${escapeHtml(item.customerName)}` : '';
+      const custCode = item.customerId ? `<span style="font-family:monospace;background:rgba(255,255,255,0.08);padding:0.15rem 0.45rem;border-radius:4px;font-size:0.75rem;color:var(--accent-cyan);">${escapeHtml(item.customerId)}</span>` : '';
+      const hasMedia = item.hasMedia || item.mediaFilename || item.attachBarcode;
+      const mediaText = item.mediaFilename ? item.mediaFilename : (item.attachBarcode ? 'باركود العميل' : 'مرفق');
+      const mediaTag = hasMedia ? `<span class="template-meta-tag meta-tag-media">📎 ${escapeHtml(mediaText)}</span>` : '';
+      const tplTag = item.templateName ? `<span class="template-meta-tag meta-tag-type">✉️ ${escapeHtml(item.templateName)}</span>` : '<span class="template-meta-tag meta-tag-type">💬 إرسال مباشر</span>';
+      const attemptsNum = item.attempts || item.retryCount || 0;
+      const attemptsTag = attemptsNum > 0 ? `<span class="template-meta-tag" style="background:rgba(255,255,255,0.06);">🔄 محاولات: ${attemptsNum}</span>` : '';
+      const timeStr = formatArabicTimeAgo(item.createdAt || item.timestamp);
+      const errorMsg = item.lastError || item.errorReason || '';
+
+      return `
+        <div class="failed-item ${item.status}" id="failed-item-${item.id}">
+          <div class="template-item-header">
+            <div class="template-name">
+              <span dir="ltr" style="font-weight:700;color:var(--text-primary);letter-spacing:0.5px;">${escapeHtml(item.phone || '-')}</span>
+              ${custCode}
+              <span style="font-size:0.85rem;color:var(--text-secondary);font-weight:500;">${custName}</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:0.5rem;">
+              <span style="font-size:0.75rem;color:var(--text-muted);">${timeStr}</span>
+              ${isPending ? `
+                <button class="btn btn-primary btn-sm" onclick="retryFailedMessage('${item.id}', this)" id="btnRetry-${item.id}">
+                  🚀 إعادة الإرسال
+                </button>
+              ` : ''}
+              <button class="btn btn-ghost btn-icon btn-sm" onclick="deleteFailedMessage('${item.id}')" title="حذف من السجل">
+                🗑️
+              </button>
+            </div>
+          </div>
+
+          ${item.message ? `<div class="template-preview" style="max-height:60px;">${escapeHtml(item.message)}</div>` : ''}
+
+          <div class="template-meta">
+            ${statusTag}
+            ${tplTag}
+            ${mediaTag}
+            ${attemptsTag}
+          </div>
+
+          ${errorMsg ? `
+            <div class="failed-error-box" title="سبب الخطأ">
+              <span style="color:#f87171;font-weight:bold;">⚠️ سبب الخطأ: </span>${escapeHtml(errorMsg)}
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }).join('');
+  }
+
+  async function retryFailedMessage(id, btn) {
+    if (btn) {
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner" style="width:14px;height:14px;border-width:2px;"></span> جاري الإرسال...';
+    }
+    try {
+      const res = await fetch(`${API_BASE}/api/failed-messages/${id}/retry`, { method: 'POST' });
+      const data = await res.json();
+      if (data.success) {
+        showToast('✅ تمت إعادة إرسال الرسالة بنجاح!', 'success');
+      } else {
+        showToast('❌ فشلت إعادة الإرسال: ' + (data.message || 'خطأ غير معروف'), 'error');
+      }
+      await loadFailedMessages();
+      refreshStatus();
+    } catch (err) {
+      showToast('❌ خطأ في الاتصال: ' + err.message, 'error');
+    }
+  }
+
+  async function retryAllFailedMessages() {
+    const pending = failedMessages.filter(m => m.status === 'pending' || m.status === 'retry_failed');
+    if (pending.length === 0) {
+      showToast('لا توجد رسائل معلقة لإعادة إرسالها', 'info');
+      return;
+    }
+    if (!confirm(`هل تريد إعادة إرسال جميع الرسائل المعلقة (${pending.length} رسالة) الآن؟`)) {
+      return;
+    }
+    const btn = document.getElementById('btnRetryAll');
+    const btnBanner = document.getElementById('btnRetryAllBanner');
+    if (btn) { btn.disabled = true; btn.innerHTML = '<span class="spinner" style="width:14px;height:14px;border-width:2px;"></span> جاري الإرسال...'; }
+    if (btnBanner) { btnBanner.disabled = true; btnBanner.innerHTML = '<span class="spinner" style="width:14px;height:14px;border-width:2px;"></span> جاري الإرسال...'; }
+
+    try {
+      const res = await fetch(`${API_BASE}/api/failed-messages/retry-all`, { method: 'POST' });
+      const data = await res.json();
+      if (data.success) {
+        showToast(`✅ اكتملت العملية! تم إرسال ${data.successCount} من أصل ${data.totalAttempted} بنجاح`, data.failedCount === 0 ? 'success' : 'info');
+      } else {
+        showToast('❌ فشلت العملية: ' + (data.message || 'خطأ غير معروف'), 'error');
+      }
+      await loadFailedMessages();
+      refreshStatus();
+    } catch (err) {
+      showToast('❌ خطأ في الاتصال: ' + err.message, 'error');
+    } finally {
+      if (btn) {
+        btn.disabled = false;
+        btn.innerHTML = `🚀 إعادة إرسال الكل (<span id="retryAllCount">${document.getElementById('retryAllCount')?.textContent || 0}</span>)`;
+      }
+      if (btnBanner) {
+        btnBanner.disabled = false;
+        btnBanner.innerHTML = '🚀 إعادة إرسال الكل الآن';
+      }
+    }
+  }
+
+  async function deleteFailedMessage(id) {
+    if (!confirm('هل تريد حذف هذه الرسالة من سجل الرسائل المتعثرة؟')) return;
+    try {
+      const res = await fetch(`${API_BASE}/api/failed-messages/${id}`, { method: 'DELETE' });
+      const data = await res.json();
+      if (data.success) {
+        showToast('تم حذف السجل بنجاح', 'info');
+        await loadFailedMessages();
+        refreshStatus();
+      } else {
+        showToast('خطأ: ' + (data.message || 'فشل الحذف'), 'error');
+      }
+    } catch (err) {
+      showToast('خطأ: ' + err.message, 'error');
+    }
+  }
+
+  async function clearResolvedFailedMessages() {
+    try {
+      const res = await fetch(`${API_BASE}/api/failed-messages/clear`, { method: 'POST' });
+      const data = await res.json();
+      if (data.success) {
+        showToast(`تم تنظيف ${data.clearedCount} سجل مكتمل`, 'success');
+        await loadFailedMessages();
+      } else {
+        showToast('خطأ: ' + (data.message || 'فشل التنظيف'), 'error');
+      }
+    } catch (err) {
+      showToast('خطأ: ' + err.message, 'error');
+    }
+  }
+
+  function scrollToFailedSection() {
+    const el = document.getElementById('failedMessagesCard');
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function formatArabicTimeAgo(timestamp) {
+    if (!timestamp) return '';
+    const date = new Date(timestamp);
+    if (isNaN(date.getTime())) return '';
+    const now = new Date();
+    const diffSec = Math.floor((now - date) / 1000);
+    if (diffSec < 45) return 'الآن';
+    if (diffSec < 90) return 'منذ دقيقة';
+    if (diffSec < 3600) return `منذ ${Math.floor(diffSec / 60)} دقيقة`;
+    if (diffSec < 7200) return 'منذ ساعة';
+    if (diffSec < 86400) return `منذ ${Math.floor(diffSec / 3600)} ساعة`;
+    return date.toLocaleDateString('ar-EG', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+  }
+
+  // =====================================================
+  // HELPERS
+  // =====================================================
+  function escapeHtml(str) {
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+  }
+</script>
+
+</body>
+</html>
